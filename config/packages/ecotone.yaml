@@ -1,0 +1,12 @@
+ecotone:
+  serviceName: '%env(SERVICE_NAME)%'
+  defaultSerializationMediaType: 'application/json'
+  defaultErrorChannel: 'error'
+  defaultMemoryLimit: 256
+  namespaces:
+    - App
+parameters:
+  serviceName: '%env(SERVICE_NAME)%'
+  initialDelay: 1000 # milliseconds
+  maxAttempts: 3
+  multiplier: 5
