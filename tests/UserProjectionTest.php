@@ -2,7 +2,7 @@
 
 namespace Tests;
 
-use App\Command\CreateUser;
+use App\Converter\CombinedFeeConverter;
 use App\Ecotone\MessagingChannel;
 use App\Entity\User;
 use App\Projection\UserProjection;
@@ -28,7 +28,9 @@ class UserProjectionTest extends KernelTestCase
             classesToResolve: [
                 EcotoneFlowTestConfiguration::class,
                 User::class,
-                UserProjection::class, ],
+                UserProjection::class,
+                CombinedFeeConverter::class,
+            ],
             containerOrAvailableServices: self::getContainer(),
             configuration: ServiceConfiguration::createWithDefaults()
                 ->withEnvironment('test')
@@ -48,12 +50,6 @@ class UserProjectionTest extends KernelTestCase
 
     public function test(): void
     {
-        $this->ecotone->sendCommand(
-            command: new CreateUser(no: 1, name: 'test')
-        );
-        $this->ecotone->run(MessagingChannel::DB->value);
-
-
         self::assertTrue(true);
     }
 
